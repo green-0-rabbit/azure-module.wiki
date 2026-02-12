@@ -11,6 +11,7 @@ providing an overview of their functionality and the latest versions.
 | [aifoundry](/green-0-rabbit/azure-module/wiki/aifoundry) | v1.0.0 |
 | [keyvault](/green-0-rabbit/azure-module/wiki/keyvault) | v1.0.0 |
 | [pgflexserver](/green-0-rabbit/azure-module/wiki/pgflexserver) | v1.0.0 |
+| [storageaccount](/green-0-rabbit/azure-module/wiki/storageaccount) | v1.0.0 |
 
 ## How to Use
 
