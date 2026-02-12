@@ -8,6 +8,7 @@ providing an overview of their functionality and the latest versions.
 | Module Name | Latest Version |
 | -- | -- |
 | [acr](/green-0-rabbit/azure-module/wiki/acr) | v1.0.0 |
+| [aifoundry](/green-0-rabbit/azure-module/wiki/aifoundry) | v1.0.0 |
 
 ## How to Use
 

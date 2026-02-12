@@ -17,4 +17,18 @@
       </ul>
     </details>
   </li>
+  <li>
+    <details>
+      <summary><a href="/green-0-rabbit/azure-module/wiki/aifoundry"><b>aifoundry</b></a></summary>
+      <ul>
+        <li><a href="/green-0-rabbit/azure-module/wiki/aifoundry#usage">Usage</a></li>
+        <li><a href="/green-0-rabbit/azure-module/wiki/aifoundry#attributes">Attributes</a></li>
+        <li><a href="/green-0-rabbit/azure-module/wiki/aifoundry#changelog">Changelog</a>
+          <ul>
+               <li><a href="/green-0-rabbit/azure-module/wiki/aifoundry#v100-2026-02-12">v1.0.0 (2026-02-12)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
 </ul>
