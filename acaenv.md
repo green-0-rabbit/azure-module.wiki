@@ -1,0 +1,88 @@
+# Usage
+
+To use this module in your Terraform, refer to the below module example:
+
+```hcl
+module "acaenv" {
+  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=acaenv/v1.0.0"
+
+  # See inputs below for additional required parameters
+}
+```
+
+# Attributes
+
+<!-- BEGIN_TF_DOCS -->
+## Requirements
+
+| Name | Version |
+|------|---------|
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.1.0 |
+| <a name="requirement_azapi"></a> [azapi](#requirement\_azapi) | ~> 2.7.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 4.50.0 |
+
+## Providers
+
+| Name | Version |
+|------|---------|
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 4.50.0 |
+
+## Modules
+
+No modules.
+
+## Resources
+
+| Name | Type |
+|------|------|
+| [azurerm_container_app_environment.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/container_app_environment) | resource |
+| [azurerm_container_app_environment_certificate.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/container_app_environment_certificate) | resource |
+| [azurerm_monitor_diagnostic_setting.cae_to_law](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/monitor_diagnostic_setting) | resource |
+| [azurerm_private_endpoint.acaenv_pe](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_endpoint) | resource |
+| [azurerm_client_config.current](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/client_config) | data source |
+| [azurerm_resource_group.target](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/resource_group) | data source |
+
+## Inputs
+
+| Name | Description | Type | Default | Required |
+|------|-------------|------|---------|:--------:|
+| <a name="input_env"></a> [env](#input\_env) | n/a | `string` | n/a | yes |
+| <a name="input_location"></a> [location](#input\_location) | Azure region for the environment (must be Switzerland North/West). | `string` | n/a | yes |
+| <a name="input_name"></a> [name](#input\_name) | Name of the Container App Environment | `string` | n/a | yes |
+| <a name="input_resource_group_name"></a> [resource\_group\_name](#input\_resource\_group\_name) | n/a | `string` | n/a | yes |
+| <a name="input_workload_profile"></a> [workload\_profile](#input\_workload\_profile) | n/a | <pre>object({<br/>    name                  = string<br/>    workload_profile_type = string<br/>    minimum_count         = optional(number)<br/>    maximum_count         = optional(number)<br/>  })</pre> | n/a | yes |
+| <a name="input_certificate_config"></a> [certificate\_config](#input\_certificate\_config) | Configuration for the Container App Environment Certificate | <pre>object({<br/>    name                    = string<br/>    certificate_blob_base64 = string<br/>    certificate_password    = optional(string, "")<br/>  })</pre> | `null` | no |
+| <a name="input_dns"></a> [dns](#input\_dns) | Private endpoint DNS registration configuration | <pre>object({<br/>    register_pe_to_dns = optional(bool, false)<br/>    dns_id             = optional(string)<br/>  })</pre> | `null` | no |
+| <a name="input_infrastructure_resource_group_name"></a> [infrastructure\_resource\_group\_name](#input\_infrastructure\_resource\_group\_name) | n/a | `string` | `null` | no |
+| <a name="input_infrastructure_subnet_id"></a> [infrastructure\_subnet\_id](#input\_infrastructure\_subnet\_id) | n/a | `string` | `null` | no |
+| <a name="input_lb_internal_only"></a> [lb\_internal\_only](#input\_lb\_internal\_only) | n/a | `bool` | `true` | no |
+| <a name="input_log_analytics_workspace_id"></a> [log\_analytics\_workspace\_id](#input\_log\_analytics\_workspace\_id) | n/a | `string` | `null` | no |
+| <a name="input_logs_destination"></a> [logs\_destination](#input\_logs\_destination) | Where Container Apps Env sends logs: log-analytics (direct) or azure-monitor (via diagnostic settings) or none. | `string` | `"log-analytics"` | no |
+| <a name="input_networking"></a> [networking](#input\_networking) | Private endpoint networking configuration | <pre>object({<br/>    subnet_id                    = string<br/>    static_ip_address_allocation = optional(bool, false)<br/>    pe_ip                        = optional(string)<br/>  })</pre> | `null` | no |
+| <a name="input_public_network_access_enabled"></a> [public\_network\_access\_enabled](#input\_public\_network\_access\_enabled) | Public network access for the Container Apps environment. | `bool` | `false` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | n/a | `map(string)` | `{}` | no |
+
+## Outputs
+
+| Name | Description |
+|------|-------------|
+| <a name="output_certificate_id"></a> [certificate\_id](#output\_certificate\_id) | n/a |
+| <a name="output_default_domain"></a> [default\_domain](#output\_default\_domain) | n/a |
+| <a name="output_diagnostic_setting_id"></a> [diagnostic\_setting\_id](#output\_diagnostic\_setting\_id) | n/a |
+| <a name="output_id"></a> [id](#output\_id) | n/a |
+| <a name="output_log_analytics_workspace_id"></a> [log\_analytics\_workspace\_id](#output\_log\_analytics\_workspace\_id) | n/a |
+| <a name="output_logs_destination"></a> [logs\_destination](#output\_logs\_destination) | n/a |
+| <a name="output_name"></a> [name](#output\_name) | n/a |
+| <a name="output_private_endpoint_id"></a> [private\_endpoint\_id](#output\_private\_endpoint\_id) | Private endpoint ID (if enabled) |
+| <a name="output_private_endpoint_ip"></a> [private\_endpoint\_ip](#output\_private\_endpoint\_ip) | Private endpoint IP address (if enabled and statically configured) |
+| <a name="output_static_ip_address"></a> [static\_ip\_address](#output\_static\_ip\_address) | n/a |
+| <a name="output_workload_profile_name"></a> [workload\_profile\_name](#output\_workload\_profile\_name) | n/a |
+
+<!-- END_TF_DOCS -->
+
+# Changelog
+
+## `v1.0.0` (2026-02-12)
+
+- :twisted_rightwards_arrows:**[PR #7](https://github.com/green-0-rabbit/azure-module/pull/7)** - feat: Implement Azure Container App Environment module with pep
+- feat: Implement Azure Container App Environment module with networking and private endpoint support
