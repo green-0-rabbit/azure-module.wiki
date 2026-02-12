@@ -45,4 +45,18 @@
       </ul>
     </details>
   </li>
+  <li>
+    <details>
+      <summary><a href="/green-0-rabbit/azure-module/wiki/pgflexserver"><b>pgflexserver</b></a></summary>
+      <ul>
+        <li><a href="/green-0-rabbit/azure-module/wiki/pgflexserver#usage">Usage</a></li>
+        <li><a href="/green-0-rabbit/azure-module/wiki/pgflexserver#attributes">Attributes</a></li>
+        <li><a href="/green-0-rabbit/azure-module/wiki/pgflexserver#changelog">Changelog</a>
+          <ul>
+               <li><a href="/green-0-rabbit/azure-module/wiki/pgflexserver#v100-2026-02-12">v1.0.0 (2026-02-12)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
 </ul>
