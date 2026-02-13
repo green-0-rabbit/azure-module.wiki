@@ -61,6 +61,20 @@
   </li>
   <li>
     <details>
+      <summary><a href="/green-0-rabbit/azure-module/wiki/devbox"><b>devbox</b></a></summary>
+      <ul>
+        <li><a href="/green-0-rabbit/azure-module/wiki/devbox#usage">Usage</a></li>
+        <li><a href="/green-0-rabbit/azure-module/wiki/devbox#attributes">Attributes</a></li>
+        <li><a href="/green-0-rabbit/azure-module/wiki/devbox#changelog">Changelog</a>
+          <ul>
+               <li><a href="/green-0-rabbit/azure-module/wiki/devbox#v100-2026-02-13">v1.0.0 (2026-02-13)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
       <summary><a href="/green-0-rabbit/azure-module/wiki/keyvault"><b>keyvault</b></a></summary>
       <ul>
         <li><a href="/green-0-rabbit/azure-module/wiki/keyvault#usage">Usage</a></li>
