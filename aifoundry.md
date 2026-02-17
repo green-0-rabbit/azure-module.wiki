@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aifoundry" {
-  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=aifoundry/v1.1.0"
+  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=aifoundry/v1.1.1"
 
   # See inputs below for additional required parameters
 }
@@ -43,7 +43,6 @@ No modules.
 | [azurerm_private_endpoint.ai_foundry_pe](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_endpoint) | resource |
 | [azapi_resource_action.keys](https://registry.terraform.io/providers/azure/azapi/latest/docs/data-sources/resource_action) | data source |
 | [azurerm_client_config.current](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/client_config) | data source |
-| [azurerm_resource_group.target](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/resource_group) | data source |
 
 ## Inputs
 
@@ -77,6 +76,10 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.1` (2026-02-17)
+
+- :twisted_rightwards_arrows:**[PR #13](https://github.com/green-0-rabbit/azure-module/pull/13)** - fix: Remove unused data source for resource group and update parent_id reference in AI Foundry module
 
 ## `v1.1.0` (2026-02-17)
 
