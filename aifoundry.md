@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aifoundry" {
-  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=aifoundry/v1.0.0"
+  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=aifoundry/v1.1.0"
 
   # See inputs below for additional required parameters
 }
@@ -77,6 +77,11 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.0` (2026-02-17)
+
+- :twisted_rightwards_arrows:**[PR #10](https://github.com/green-0-rabbit/azure-module/pull/10)** - Feat/ex todo api
+- feat: Add example deployment recipes and enhance README<br><br>- Introduced example deployment recipes in terraform.instructions.md for initializing, planning, and applying examples.<br>- Created a new README.md file detailing available modules, usage with Git tags, prerequisites, and local example execution steps.<br>- Updated .gitignore to include .env for secrets management.<br>- Modified AI Foundry configurations to use a simplified subdomain naming convention.<br>- Added setup script for managing admin password in environment variables.<br>- Implemented a new example for the todo-api, including configurations for Azure Container Apps, PostgreSQL, Key Vault, and networking.<br>- Created necessary Terraform files for the todo-api example, including variables, outputs, and resource definitions.<br>- Enhanced justfile with environment setup and example execution commands.
 
 ## `v1.0.0` (2026-02-12)
 

@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aca" {
-  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=aca/v1.0.0"
+  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=aca/v1.1.0"
 
   # See inputs below for additional required parameters
 }
@@ -67,11 +67,20 @@ No modules.
 | <a name="output_app_fqdn"></a> [app\_fqdn](#output\_app\_fqdn) | For internal ingress, Azure still provides an FQDN that resolves privately in the VNet |
 | <a name="output_app_id"></a> [app\_id](#output\_app\_id) | n/a |
 | <a name="output_app_name"></a> [app\_name](#output\_app\_name) | n/a |
+| <a name="output_identity_client_id"></a> [identity\_client\_id](#output\_identity\_client\_id) | The client ID of the module-managed User Assigned Identity. |
+| <a name="output_identity_name"></a> [identity\_name](#output\_identity\_name) | The name of the module-managed User Assigned Identity. |
 | <a name="output_principal_id"></a> [principal\_id](#output\_principal\_id) | The Principal ID of the module-managed User Assigned Identity. |
 
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.0` (2026-02-17)
+
+- :twisted_rightwards_arrows:**[PR #10](https://github.com/green-0-rabbit/azure-module/pull/10)** - Feat/ex todo api
+- feat: Add Terraform instructions, update examples, and refactor scripts
+- feat: Update ACR name and add NSG inbound rules for RDP in dev.tfvars; refactor image and identity references in aca.tf
+- feat: Refactor identity management in todo API example; update role assignments and outputs
 
 ## `v1.0.0` (2026-02-12)
 
