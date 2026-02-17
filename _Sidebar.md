@@ -11,6 +11,7 @@
         <li><a href="/green-0-rabbit/azure-module/wiki/aca#attributes">Attributes</a></li>
         <li><a href="/green-0-rabbit/azure-module/wiki/aca#changelog">Changelog</a>
           <ul>
+               <li><a href="/green-0-rabbit/azure-module/wiki/aca#v120-2026-02-17">v1.2.0 (2026-02-17)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/aca#v110-2026-02-17">v1.1.0 (2026-02-17)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/aca#v100-2026-02-12">v1.0.0 (2026-02-12)</a></li>
           </ul>
@@ -26,6 +27,7 @@
         <li><a href="/green-0-rabbit/azure-module/wiki/acaenv#attributes">Attributes</a></li>
         <li><a href="/green-0-rabbit/azure-module/wiki/acaenv#changelog">Changelog</a>
           <ul>
+               <li><a href="/green-0-rabbit/azure-module/wiki/acaenv#v120-2026-02-17">v1.2.0 (2026-02-17)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/acaenv#v110-2026-02-17">v1.1.0 (2026-02-17)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/acaenv#v100-2026-02-12">v1.0.0 (2026-02-12)</a></li>
           </ul>

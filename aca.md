@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aca" {
-  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=aca/v1.1.0"
+  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=aca/v1.2.0"
 
   # See inputs below for additional required parameters
 }
@@ -74,6 +74,11 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.2.0` (2026-02-17)
+
+- :twisted_rightwards_arrows:**[PR #11](https://github.com/green-0-rabbit/azure-module/pull/11)** - feat: Update location validation to include Northeurope for Azure region
+- feat: Update location validation to include Northeurope for Azure regions
 
 ## `v1.1.0` (2026-02-17)
 
