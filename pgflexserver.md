@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "pgflexserver" {
-  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=pgflexserver/v1.0.0"
+  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=pgflexserver/v1.0.1"
 
   # See inputs below for additional required parameters
 }
@@ -38,7 +38,6 @@ No modules.
 | [azurerm_postgresql_flexible_server_database.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_flexible_server_database) | resource |
 | [azurerm_private_endpoint.pgflex_pe](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_endpoint) | resource |
 | [azurerm_client_config.current](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/client_config) | data source |
-| [azurerm_resource_group.target](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/resource_group) | data source |
 
 ## Inputs
 
@@ -78,6 +77,10 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.0.1` (2026-02-17)
+
+- :twisted_rightwards_arrows:**[PR #12](https://github.com/green-0-rabbit/azure-module/pull/12)** - fix: Update resource group name references to use variable instead of data source
 
 ## `v1.0.0` (2026-02-12)
 

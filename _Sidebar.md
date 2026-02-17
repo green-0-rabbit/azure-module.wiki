@@ -100,6 +100,7 @@
         <li><a href="/green-0-rabbit/azure-module/wiki/keyvault#attributes">Attributes</a></li>
         <li><a href="/green-0-rabbit/azure-module/wiki/keyvault#changelog">Changelog</a>
           <ul>
+               <li><a href="/green-0-rabbit/azure-module/wiki/keyvault#v101-2026-02-17">v1.0.1 (2026-02-17)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/keyvault#v100-2026-02-12">v1.0.0 (2026-02-12)</a></li>
           </ul>
         </li>
@@ -114,6 +115,7 @@
         <li><a href="/green-0-rabbit/azure-module/wiki/pgflexserver#attributes">Attributes</a></li>
         <li><a href="/green-0-rabbit/azure-module/wiki/pgflexserver#changelog">Changelog</a>
           <ul>
+               <li><a href="/green-0-rabbit/azure-module/wiki/pgflexserver#v101-2026-02-17">v1.0.1 (2026-02-17)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/pgflexserver#v100-2026-02-12">v1.0.0 (2026-02-12)</a></li>
           </ul>
         </li>
@@ -128,6 +130,7 @@
         <li><a href="/green-0-rabbit/azure-module/wiki/storageaccount#attributes">Attributes</a></li>
         <li><a href="/green-0-rabbit/azure-module/wiki/storageaccount#changelog">Changelog</a>
           <ul>
+               <li><a href="/green-0-rabbit/azure-module/wiki/storageaccount#v101-2026-02-17">v1.0.1 (2026-02-17)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/storageaccount#v100-2026-02-12">v1.0.0 (2026-02-12)</a></li>
           </ul>
         </li>
