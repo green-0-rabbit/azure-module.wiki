@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "examples_todo_api" {
-  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=examples/todo-api/v1.0.0"
+  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=examples/todo-api/v1.1.0"
 
   # See inputs below for additional required parameters
 }
@@ -83,6 +83,7 @@ module "examples_todo_api" {
 | <a name="input_admin_username"></a> [admin\_username](#input\_admin\_username) | n/a | `string` | `"bastionadmin"` | no |
 | <a name="input_app_port"></a> [app\_port](#input\_app\_port) | Application port for the todo-api container. | `string` | `"3001"` | no |
 | <a name="input_enable_windows_devbox"></a> [enable\_windows\_devbox](#input\_enable\_windows\_devbox) | Enable Windows DevBox VM deployment. | `bool` | `true` | no |
+| <a name="input_key_vault_allowed_ip_ranges"></a> [key\_vault\_allowed\_ip\_ranges](#input\_key\_vault\_allowed\_ip\_ranges) | Allowed public CIDR ranges for Key Vault firewall (populate from automated Azure DevOps hosted-agent IP range updates). | `list(string)` | `[]` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | Common tags applied to resources. | `map(string)` | `{}` | no |
 | <a name="input_windows_devbox_custom_image_id"></a> [windows\_devbox\_custom\_image\_id](#input\_windows\_devbox\_custom\_image\_id) | Optional custom image ID for the Windows DevBox. | `string` | `null` | no |
 | <a name="input_windows_devbox_enable_wsl_bootstrap"></a> [windows\_devbox\_enable\_wsl\_bootstrap](#input\_windows\_devbox\_enable\_wsl\_bootstrap) | Run first-boot bootstrap to install VS Code, WSL Ubuntu, and base toolchain. | `bool` | `true` | no |
@@ -107,6 +108,10 @@ module "examples_todo_api" {
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.0` (2026-02-18)
+
+- :twisted_rightwards_arrows:**[PR #14](https://github.com/green-0-rabbit/azure-module/pull/14)** - feat: Add network ACLs configuration for Key Vault and enable public network access
 
 ## `v1.0.0` (2026-02-17)
 

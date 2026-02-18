@@ -12,8 +12,8 @@ providing an overview of their functionality and the latest versions.
 | [acr](/green-0-rabbit/azure-module/wiki/acr) | v1.0.0 |
 | [aifoundry](/green-0-rabbit/azure-module/wiki/aifoundry) | v1.1.1 |
 | [devbox](/green-0-rabbit/azure-module/wiki/devbox) | v1.0.0 |
-| [examples/todo-api](/green-0-rabbit/azure-module/wiki/examples∕todo‒api) | v1.0.0 |
-| [keyvault](/green-0-rabbit/azure-module/wiki/keyvault) | v1.0.1 |
+| [examples/todo-api](/green-0-rabbit/azure-module/wiki/examples∕todo‒api) | v1.1.0 |
+| [keyvault](/green-0-rabbit/azure-module/wiki/keyvault) | v1.1.0 |
 | [pgflexserver](/green-0-rabbit/azure-module/wiki/pgflexserver) | v1.0.1 |
 | [storageaccount](/green-0-rabbit/azure-module/wiki/storageaccount) | v1.0.1 |
 | [vnet](/green-0-rabbit/azure-module/wiki/vnet) | v1.0.0 |

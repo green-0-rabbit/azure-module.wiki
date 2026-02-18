@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "keyvault" {
-  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=keyvault/v1.0.1"
+  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=keyvault/v1.1.0"
 
   # See inputs below for additional required parameters
 }
@@ -48,6 +48,7 @@ No modules.
 | <a name="input_location"></a> [location](#input\_location) | Azure location, e.g. westeurope | `string` | n/a | yes |
 | <a name="input_resource_group_name"></a> [resource\_group\_name](#input\_resource\_group\_name) | Resource group that will host the Key Vault | `string` | n/a | yes |
 | <a name="input_dns"></a> [dns](#input\_dns) | Private endpoint DNS registration configuration | <pre>object({<br/>    register_pe_to_dns = optional(bool, false)<br/>    dns_id             = optional(string)<br/>  })</pre> | `null` | no |
+| <a name="input_network_acls"></a> [network\_acls](#input\_network\_acls) | Key Vault firewall rules configuration | <pre>object({<br/>    default_action             = string<br/>    bypass                     = string<br/>    ip_rules                   = optional(list(string), [])<br/>    virtual_network_subnet_ids = optional(list(string), [])<br/>  })</pre> | `null` | no |
 | <a name="input_networking"></a> [networking](#input\_networking) | Private endpoint networking configuration | <pre>object({<br/>    subnet_id                    = string<br/>    static_ip_address_allocation = optional(bool, false)<br/>    pe_ip                        = optional(string)<br/>  })</pre> | `null` | no |
 | <a name="input_public_network_access_enabled"></a> [public\_network\_access\_enabled](#input\_public\_network\_access\_enabled) | Enable public network access for the Key Vault | `bool` | `false` | no |
 | <a name="input_purge_protection_enabled"></a> [purge\_protection\_enabled](#input\_purge\_protection\_enabled) | Enable purge protection for the Key Vault | `bool` | `true` | no |
@@ -69,6 +70,10 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.0` (2026-02-18)
+
+- :twisted_rightwards_arrows:**[PR #14](https://github.com/green-0-rabbit/azure-module/pull/14)** - feat: Add network ACLs configuration for Key Vault and enable public network access
 
 ## `v1.0.1` (2026-02-17)
 

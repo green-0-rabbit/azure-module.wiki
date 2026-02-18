@@ -88,6 +88,7 @@
         <li><a href="/green-0-rabbit/azure-module/wiki/examples∕todo‒api#attributes">Attributes</a></li>
         <li><a href="/green-0-rabbit/azure-module/wiki/examples∕todo‒api#changelog">Changelog</a>
           <ul>
+               <li><a href="/green-0-rabbit/azure-module/wiki/examples∕todo‒api#v110-2026-02-18">v1.1.0 (2026-02-18)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/examples∕todo‒api#v100-2026-02-17">v1.0.0 (2026-02-17)</a></li>
           </ul>
         </li>
@@ -102,6 +103,7 @@
         <li><a href="/green-0-rabbit/azure-module/wiki/keyvault#attributes">Attributes</a></li>
         <li><a href="/green-0-rabbit/azure-module/wiki/keyvault#changelog">Changelog</a>
           <ul>
+               <li><a href="/green-0-rabbit/azure-module/wiki/keyvault#v110-2026-02-18">v1.1.0 (2026-02-18)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/keyvault#v101-2026-02-17">v1.0.1 (2026-02-17)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/keyvault#v100-2026-02-12">v1.0.0 (2026-02-12)</a></li>
           </ul>
