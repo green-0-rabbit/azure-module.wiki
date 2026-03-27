@@ -134,6 +134,7 @@
         <li><a href="/green-0-rabbit/azure-module/wiki/storageaccount#attributes">Attributes</a></li>
         <li><a href="/green-0-rabbit/azure-module/wiki/storageaccount#changelog">Changelog</a>
           <ul>
+               <li><a href="/green-0-rabbit/azure-module/wiki/storageaccount#v110-2026-03-27">v1.1.0 (2026-03-27)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/storageaccount#v101-2026-02-17">v1.0.1 (2026-02-17)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/storageaccount#v100-2026-02-12">v1.0.0 (2026-02-12)</a></li>
           </ul>
