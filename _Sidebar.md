@@ -11,6 +11,7 @@
         <li><a href="/green-0-rabbit/azure-module/wiki/aca#attributes">Attributes</a></li>
         <li><a href="/green-0-rabbit/azure-module/wiki/aca#changelog">Changelog</a>
           <ul>
+               <li><a href="/green-0-rabbit/azure-module/wiki/aca#v130-2026-03-30">v1.3.0 (2026-03-30)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/aca#v120-2026-02-17">v1.2.0 (2026-02-17)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/aca#v110-2026-02-17">v1.1.0 (2026-02-17)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/aca#v100-2026-02-12">v1.0.0 (2026-02-12)</a></li>
