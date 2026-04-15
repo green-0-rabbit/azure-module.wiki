@@ -97,6 +97,20 @@
   </li>
   <li>
     <details>
+      <summary><a href="/green-0-rabbit/azure-module/wiki/examples∕aca‒simple"><b>examples/aca-simple</b></a></summary>
+      <ul>
+        <li><a href="/green-0-rabbit/azure-module/wiki/examples∕aca‒simple#usage">Usage</a></li>
+        <li><a href="/green-0-rabbit/azure-module/wiki/examples∕aca‒simple#attributes">Attributes</a></li>
+        <li><a href="/green-0-rabbit/azure-module/wiki/examples∕aca‒simple#changelog">Changelog</a>
+          <ul>
+               <li><a href="/green-0-rabbit/azure-module/wiki/examples∕aca‒simple#v100-2026-04-15">v1.0.0 (2026-04-15)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
       <summary><a href="/green-0-rabbit/azure-module/wiki/examples∕todo‒api"><b>examples/todo-api</b></a></summary>
       <ul>
         <li><a href="/green-0-rabbit/azure-module/wiki/examples∕todo‒api#usage">Usage</a></li>
