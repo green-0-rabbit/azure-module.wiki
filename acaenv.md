@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "acaenv" {
-  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=acaenv/v1.2.1"
+  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=acaenv/v1.3.0"
 
   # See inputs below for additional required parameters
 }
@@ -25,6 +25,7 @@ module "acaenv" {
 
 | Name | Version |
 |------|---------|
+| <a name="provider_azapi"></a> [azapi](#provider\_azapi) | ~> 2.7.0 |
 | <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 4.50.0 |
 
 ## Modules
@@ -35,6 +36,7 @@ No modules.
 
 | Name | Type |
 |------|------|
+| [azapi_resource.http_route_config](https://registry.terraform.io/providers/azure/azapi/latest/docs/resources/resource) | resource |
 | [azurerm_container_app_environment.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/container_app_environment) | resource |
 | [azurerm_container_app_environment_certificate.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/container_app_environment_certificate) | resource |
 | [azurerm_monitor_diagnostic_setting.cae_to_law](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/monitor_diagnostic_setting) | resource |
@@ -52,6 +54,7 @@ No modules.
 | <a name="input_workload_profile"></a> [workload\_profile](#input\_workload\_profile) | n/a | <pre>object({<br/>    name                  = string<br/>    workload_profile_type = string<br/>    minimum_count         = optional(number)<br/>    maximum_count         = optional(number)<br/>  })</pre> | n/a | yes |
 | <a name="input_certificate_config"></a> [certificate\_config](#input\_certificate\_config) | Configuration for the Container App Environment Certificate | <pre>object({<br/>    name                    = string<br/>    certificate_blob_base64 = string<br/>    certificate_password    = optional(string, "")<br/>  })</pre> | `null` | no |
 | <a name="input_dns"></a> [dns](#input\_dns) | Private endpoint DNS registration configuration | <pre>object({<br/>    register_pe_to_dns = optional(bool, false)<br/>    dns_id             = optional(string)<br/>  })</pre> | `null` | no |
+| <a name="input_http_route_configs"></a> [http\_route\_configs](#input\_http\_route\_configs) | Optional environment-level HTTP route configurations keyed by Azure child resource name. Route config names must be 3-63 chars and match ^[a-z][a-z0-9]*$. | <pre>map(object({<br/>    custom_domains = optional(list(object({<br/>      name           = string<br/>      binding_type   = optional(string)<br/>      certificate_id = optional(string)<br/>    })), [])<br/>    rules = list(object({<br/>      description = optional(string)<br/>      routes = list(object({<br/>        match = object({<br/>          path                  = optional(string)<br/>          prefix                = optional(string)<br/>          path_separated_prefix = optional(string)<br/>          case_sensitive        = optional(bool)<br/>        })<br/>        action = optional(object({<br/>          prefix_rewrite = optional(string)<br/>        }))<br/>      }))<br/>      targets = list(object({<br/>        container_app = string<br/>        label         = optional(string)<br/>        revision      = optional(string)<br/>        weight        = optional(number)<br/>      }))<br/>    }))<br/>  }))</pre> | `{}` | no |
 | <a name="input_infrastructure_resource_group_name"></a> [infrastructure\_resource\_group\_name](#input\_infrastructure\_resource\_group\_name) | n/a | `string` | `null` | no |
 | <a name="input_infrastructure_subnet_id"></a> [infrastructure\_subnet\_id](#input\_infrastructure\_subnet\_id) | n/a | `string` | `null` | no |
 | <a name="input_lb_internal_only"></a> [lb\_internal\_only](#input\_lb\_internal\_only) | n/a | `bool` | `true` | no |
@@ -68,6 +71,9 @@ No modules.
 | <a name="output_certificate_id"></a> [certificate\_id](#output\_certificate\_id) | n/a |
 | <a name="output_default_domain"></a> [default\_domain](#output\_default\_domain) | n/a |
 | <a name="output_diagnostic_setting_id"></a> [diagnostic\_setting\_id](#output\_diagnostic\_setting\_id) | n/a |
+| <a name="output_http_route_config_fqdns"></a> [http\_route\_config\_fqdns](#output\_http\_route\_config\_fqdns) | Environment-level HTTP route config FQDNs keyed by route config name when returned by the Azure API. |
+| <a name="output_http_route_config_ids"></a> [http\_route\_config\_ids](#output\_http\_route\_config\_ids) | Environment-level HTTP route config resource IDs keyed by route config name. |
+| <a name="output_http_route_config_names"></a> [http\_route\_config\_names](#output\_http\_route\_config\_names) | Environment-level HTTP route config resource names keyed by route config name. |
 | <a name="output_id"></a> [id](#output\_id) | n/a |
 | <a name="output_log_analytics_workspace_id"></a> [log\_analytics\_workspace\_id](#output\_log\_analytics\_workspace\_id) | n/a |
 | <a name="output_logs_destination"></a> [logs\_destination](#output\_logs\_destination) | n/a |
@@ -80,6 +86,10 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.3.0` (2026-04-15)
+
+- :twisted_rightwards_arrows:**[PR #19](https://github.com/green-0-rabbit/azure-module/pull/19)** - feat(acaenv): Implement environment-level HTTP route configurations with custom domains and routing rules
 
 ## `v1.2.1` (2026-02-17)
 

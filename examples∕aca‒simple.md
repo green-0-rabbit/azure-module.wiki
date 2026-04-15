@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "examples_aca_simple" {
-  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=examples/aca-simple/v1.0.0"
+  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=examples/aca-simple/v1.1.0"
 
   # See inputs below for additional required parameters
 }
@@ -34,6 +34,7 @@ module "examples_aca_simple" {
 | <a name="module_bastion_vm"></a> [bastion\_vm](#module\_bastion\_vm) | ../../bastion | n/a |
 | <a name="module_container_app_environment"></a> [container\_app\_environment](#module\_container\_app\_environment) | ../../acaenv | n/a |
 | <a name="module_frontend_app"></a> [frontend\_app](#module\_frontend\_app) | ../../aca | n/a |
+| <a name="module_showcase_app"></a> [showcase\_app](#module\_showcase\_app) | ../../aca | n/a |
 | <a name="module_vnet_spoke"></a> [vnet\_spoke](#module\_vnet\_spoke) | ../../vnet | n/a |
 
 ## Resources
@@ -41,6 +42,7 @@ module "examples_aca_simple" {
 | Name | Type |
 |------|------|
 | [azurerm_private_dns_zone.aca](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_dns_zone) | resource |
+| [azurerm_private_dns_zone.custom_domain](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_dns_zone) | resource |
 | [azurerm_resource_group.rg](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/resource_group) | resource |
 
 ## Inputs
@@ -63,6 +65,9 @@ module "examples_aca_simple" {
 | <a name="input_remote_acr_config"></a> [remote\_acr\_config](#input\_remote\_acr\_config) | n/a | <pre>object({<br/>    username = string<br/>    fqdn     = string<br/>    images   = list(string)<br/>  })</pre> | `null` | no |
 | <a name="input_remote_acr_password"></a> [remote\_acr\_password](#input\_remote\_acr\_password) | n/a | `string` | `null` | no |
 | <a name="input_rg_prefix"></a> [rg\_prefix](#input\_rg\_prefix) | n/a | `string` | `"preview"` | no |
+| <a name="input_route_custom_domain_certificate_blob_base64"></a> [route\_custom\_domain\_certificate\_blob\_base64](#input\_route\_custom\_domain\_certificate\_blob\_base64) | Base64 encoded PFX certificate for the route custom domain. | `string` | `""` | no |
+| <a name="input_route_custom_domain_certificate_password"></a> [route\_custom\_domain\_certificate\_password](#input\_route\_custom\_domain\_certificate\_password) | Password for the route custom domain PFX certificate. | `string` | `""` | no |
+| <a name="input_route_custom_domain_name"></a> [route\_custom\_domain\_name](#input\_route\_custom\_domain\_name) | Optional environment route custom domain FQDN (for example, approuter-preview.internal.example.com). | `string` | `""` | no |
 | <a name="input_spoke_vnet_address_space"></a> [spoke\_vnet\_address\_space](#input\_spoke\_vnet\_address\_space) | The address space for the spoke virtual network. | `list(string)` | <pre>[<br/>  "10.2.0.0/16"<br/>]</pre> | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | Common tags applied to resources. | `map(string)` | `{}` | no |
 | <a name="input_tenant_id"></a> [tenant\_id](#input\_tenant\_id) | n/a | `string` | `""` | no |
@@ -75,10 +80,17 @@ module "examples_aca_simple" {
 | <a name="output_bastion_public_ip"></a> [bastion\_public\_ip](#output\_bastion\_public\_ip) | n/a |
 | <a name="output_container_app_environment_id"></a> [container\_app\_environment\_id](#output\_container\_app\_environment\_id) | ID of the Container App Environment. |
 | <a name="output_frontend_fqdn"></a> [frontend\_fqdn](#output\_frontend\_fqdn) | FQDN of the frontend Container App. |
+| <a name="output_route_config_fqdn"></a> [route\_config\_fqdn](#output\_route\_config\_fqdn) | Environment-level route config FQDN used for path-based routing validation. |
+| <a name="output_route_custom_domain_name"></a> [route\_custom\_domain\_name](#output\_route\_custom\_domain\_name) | Configured custom domain for the environment route config when enabled. |
+| <a name="output_showcase_fqdn"></a> [showcase\_fqdn](#output\_showcase\_fqdn) | FQDN of the showcase Container App. |
 
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.0` (2026-04-15)
+
+- :twisted_rightwards_arrows:**[PR #19](https://github.com/green-0-rabbit/azure-module/pull/19)** - feat(acaenv): Implement environment-level HTTP route configurations with custom domains and routing rules
 
 ## `v1.0.0` (2026-04-15)
 
