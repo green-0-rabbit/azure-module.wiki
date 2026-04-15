@@ -69,6 +69,20 @@
   </li>
   <li>
     <details>
+      <summary><a href="/green-0-rabbit/azure-module/wiki/bastion"><b>bastion</b></a></summary>
+      <ul>
+        <li><a href="/green-0-rabbit/azure-module/wiki/bastion#usage">Usage</a></li>
+        <li><a href="/green-0-rabbit/azure-module/wiki/bastion#attributes">Attributes</a></li>
+        <li><a href="/green-0-rabbit/azure-module/wiki/bastion#changelog">Changelog</a>
+          <ul>
+               <li><a href="/green-0-rabbit/azure-module/wiki/bastion#v100-2026-04-15">v1.0.0 (2026-04-15)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
       <summary><a href="/green-0-rabbit/azure-module/wiki/devbox"><b>devbox</b></a></summary>
       <ul>
         <li><a href="/green-0-rabbit/azure-module/wiki/devbox#usage">Usage</a></li>
