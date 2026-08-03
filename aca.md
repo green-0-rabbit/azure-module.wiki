@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aca" {
-  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=aca/v1.3.0"
+  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=aca/v1.3.1"
 
   # See inputs below for additional required parameters
 }
@@ -74,6 +74,11 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.3.1` (2026-08-03)
+
+- :twisted_rightwards_arrows:**[PR #25](https://github.com/green-0-rabbit/azure-module/pull/25)** - fix(aca): make the AcrPull count plan-safe
+- fix(aca): make the AcrPull count plan-safe<br><br>The role assignment sized its count on acr_config.acr_id being non-null.<br>Callers pass module.acr.id, which is unknown until the registry exists,<br>so Terraform cannot determine the instance count and a clean plan fails:<br><br>  Error: Invalid count argument<br>  The "count" value depends on resource attributes that cannot be<br>  determined until apply.<br><br>examples/todo-api hits this, since it passes acr_id = module.acr.id. It<br>only works today where the registry is already in state, which is why it<br>went unnoticed.<br><br>Gate the count on the statically known flags and enforce acr_id through a<br>validation on acr_config instead.<br><br>Behaviour change worth a major tag: acr_config with use_managed_identity<br>and create_role_assignment both effectively true, but no acr_id, used to<br>create nothing. It is now rejected at plan time, and the error points at<br>create_role_assignment = false as the way to express that intent.<br><br>Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
 
 ## `v1.3.0` (2026-03-30)
 

@@ -11,6 +11,7 @@
         <li><a href="/green-0-rabbit/azure-module/wiki/aca#attributes">Attributes</a></li>
         <li><a href="/green-0-rabbit/azure-module/wiki/aca#changelog">Changelog</a>
           <ul>
+               <li><a href="/green-0-rabbit/azure-module/wiki/aca#v131-2026-08-03">v1.3.1 (2026-08-03)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/aca#v130-2026-03-30">v1.3.0 (2026-03-30)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/aca#v120-2026-02-17">v1.2.0 (2026-02-17)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/aca#v110-2026-02-17">v1.1.0 (2026-02-17)</a></li>
@@ -121,6 +122,7 @@
         <li><a href="/green-0-rabbit/azure-module/wiki/examples∕todo‒api#attributes">Attributes</a></li>
         <li><a href="/green-0-rabbit/azure-module/wiki/examples∕todo‒api#changelog">Changelog</a>
           <ul>
+               <li><a href="/green-0-rabbit/azure-module/wiki/examples∕todo‒api#v112-2026-08-03">v1.1.2 (2026-08-03)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/examples∕todo‒api#v111-2026-08-03">v1.1.1 (2026-08-03)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/examples∕todo‒api#v110-2026-02-18">v1.1.0 (2026-02-18)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/examples∕todo‒api#v100-2026-02-17">v1.0.0 (2026-02-17)</a></li>

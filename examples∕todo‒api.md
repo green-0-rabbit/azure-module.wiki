@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "examples_todo_api" {
-  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=examples/todo-api/v1.1.1"
+  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=examples/todo-api/v1.1.2"
 
   # See inputs below for additional required parameters
 }
@@ -80,6 +80,7 @@ module "examples_todo_api" {
 | <a name="input_spoke_vnet_subnets"></a> [spoke\_vnet\_subnets](#input\_spoke\_vnet\_subnets) | Subnets to create inside the spoke virtual network. | <pre>map(object({<br/>    subnet_address_prefix                         = list(string)<br/>    service_endpoints                             = optional(list(string), [])<br/>    private_link_service_network_policies_enabled = optional(bool, true)<br/>    firewall_enabled                              = optional(bool, false)<br/>    delegation = optional(object({<br/>      name = optional(string)<br/>      service_delegation = optional(object({<br/>        name    = optional(string)<br/>        actions = optional(list(string))<br/>      }))<br/>    }))<br/><br/>    nsg_inbound_rules = optional(map(object({<br/>      priority                   = number<br/>      direction                  = optional(string, "Inbound")<br/>      access                     = optional(string, "Allow")<br/>      protocol                   = optional(string, "Tcp")<br/>      source_port_range          = optional(string, "*")<br/>      destination_port_range     = optional(string, "*")<br/>      destination_port_ranges    = optional(set(string), [])<br/>      source_address_prefix      = optional(string)<br/>      source_address_prefixes    = optional(set(string), [])<br/>      destination_address_prefix = optional(string)<br/>      description                = optional(string)<br/>    })), {})<br/><br/>    nsg_outbound_rules = optional(map(object({<br/>      priority                   = number<br/>      direction                  = optional(string, "Outbound")<br/>      access                     = optional(string, "Allow")<br/>      protocol                   = optional(string, "Tcp")<br/>      source_port_range          = optional(string, "*")<br/>      destination_port_range     = optional(string, "*")<br/>      source_address_prefix      = optional(string)<br/>      source_address_prefixes    = optional(set(string), [])<br/>      destination_address_prefix = optional(string)<br/>      description                = optional(string)<br/>    })), {})<br/>  }))</pre> | n/a | yes |
 | <a name="input_storage_account_name"></a> [storage\_account\_name](#input\_storage\_account\_name) | Name of the Azure Storage Account. | `string` | n/a | yes |
 | <a name="input_storage_container_name"></a> [storage\_container\_name](#input\_storage\_container\_name) | Storage container name for app assets. | `string` | n/a | yes |
+| <a name="input_subscription_id"></a> [subscription\_id](#input\_subscription\_id) | Every tf-*-ex recipe passes -var="subscription\_id=${ARM\_SUBSCRIPTION\_ID}", so the root module has to declare it or Terraform rejects the value as undeclared. aca-simple already does. | `any` | n/a | yes |
 | <a name="input_admin_username"></a> [admin\_username](#input\_admin\_username) | n/a | `string` | `"bastionadmin"` | no |
 | <a name="input_app_port"></a> [app\_port](#input\_app\_port) | Application port for the todo-api container. | `string` | `"3001"` | no |
 | <a name="input_enable_windows_devbox"></a> [enable\_windows\_devbox](#input\_enable\_windows\_devbox) | Enable Windows DevBox VM deployment. | `bool` | `true` | no |
@@ -108,6 +109,11 @@ module "examples_todo_api" {
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.2` (2026-08-03)
+
+- :twisted_rightwards_arrows:**[PR #25](https://github.com/green-0-rabbit/azure-module/pull/25)** - fix(aca): make the AcrPull count plan-safe
+- fix(examples): declare subscription_id in todo-api<br><br>Every tf-*-ex recipe passes -var="subscription_id=${ARM_SUBSCRIPTION_ID}",<br>but todo-api never declared the variable, so any plan or apply through<br>the recipes failed before reaching Terraform's graph:<br><br>  Error: Value for undeclared variable<br>  A variable named "subscription_id" was assigned on the command line,<br>  but the root module does not declare a variable of that name.<br><br>aca-simple already declares it. Unrelated to the aca count fix, but it<br>had to be fixed to verify that one against this example.<br><br>Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
 
 ## `v1.1.1` (2026-08-03)
 
