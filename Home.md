@@ -8,7 +8,7 @@ providing an overview of their functionality and the latest versions.
 | Module Name | Latest Version |
 | -- | -- |
 | [aca](/green-0-rabbit/azure-module/wiki/aca) | v1.3.0 |
-| [acaenv](/green-0-rabbit/azure-module/wiki/acaenv) | v1.4.0 |
+| [acaenv](/green-0-rabbit/azure-module/wiki/acaenv) | v1.5.0 |
 | [acr](/green-0-rabbit/azure-module/wiki/acr) | v1.0.0 |
 | [aifoundry](/green-0-rabbit/azure-module/wiki/aifoundry) | v1.1.1 |
 | [bastion](/green-0-rabbit/azure-module/wiki/bastion) | v1.0.0 |

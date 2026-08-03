@@ -28,11 +28,11 @@
         <li><a href="/green-0-rabbit/azure-module/wiki/acaenv#attributes">Attributes</a></li>
         <li><a href="/green-0-rabbit/azure-module/wiki/acaenv#changelog">Changelog</a>
           <ul>
+               <li><a href="/green-0-rabbit/azure-module/wiki/acaenv#v150-2026-08-03">v1.5.0 (2026-08-03)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/acaenv#v140-2026-08-03">v1.4.0 (2026-08-03)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/acaenv#v130-2026-04-15">v1.3.0 (2026-04-15)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/acaenv#v121-2026-02-17">v1.2.1 (2026-02-17)</a></li>
                <li><a href="/green-0-rabbit/azure-module/wiki/acaenv#v120-2026-02-17">v1.2.0 (2026-02-17)</a></li>
-               <li><a href="/green-0-rabbit/azure-module/wiki/acaenv#v110-2026-02-17">v1.1.0 (2026-02-17)</a></li>
           </ul>
         </li>
       </ul>

@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "acaenv" {
-  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=acaenv/v1.4.0"
+  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=acaenv/v1.5.0"
 
   # See inputs below for additional required parameters
 }
@@ -41,6 +41,7 @@ No modules.
 | [azurerm_container_app_environment_certificate.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/container_app_environment_certificate) | resource |
 | [azurerm_monitor_diagnostic_setting.cae_to_law](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/monitor_diagnostic_setting) | resource |
 | [azurerm_private_endpoint.acaenv_pe](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_endpoint) | resource |
+| [azurerm_role_assignment.kv_secret_operator](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
 | [azurerm_client_config.current](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/client_config) | data source |
 
 ## Inputs
@@ -52,11 +53,12 @@ No modules.
 | <a name="input_name"></a> [name](#input\_name) | Name of the Container App Environment | `string` | n/a | yes |
 | <a name="input_resource_group_name"></a> [resource\_group\_name](#input\_resource\_group\_name) | n/a | `string` | n/a | yes |
 | <a name="input_workload_profile"></a> [workload\_profile](#input\_workload\_profile) | n/a | <pre>object({<br/>    name                  = string<br/>    workload_profile_type = string<br/>    minimum_count         = optional(number)<br/>    maximum_count         = optional(number)<br/>  })</pre> | n/a | yes |
-| <a name="input_certificate_config"></a> [certificate\_config](#input\_certificate\_config) | Configuration for the Container App Environment Certificate. Supply the certificate either<br/>inline (certificate\_blob\_base64) or from Key Vault (key\_vault\_secret\_id), never both.<br/>The Key Vault path reads the secret through the environment's system-assigned identity,<br/>which must already hold "Key Vault Secrets User" on the vault. Granting that role is the<br/>caller's responsibility; this module does not create the role assignment. | <pre>object({<br/>    name                    = string<br/>    certificate_blob_base64 = optional(string)<br/>    certificate_password    = optional(string, "")<br/>    key_vault_secret_id     = optional(string)<br/>  })</pre> | `null` | no |
+| <a name="input_certificate_config"></a> [certificate\_config](#input\_certificate\_config) | Configuration for the Container App Environment Certificate. Supply the certificate either<br/>inline (certificate\_blob\_base64) or from Key Vault (key\_vault\_secret\_id), never both.<br/>The Key Vault path reads the secret through the environment's system-assigned identity,<br/>which needs "Key Vault Secrets User" on the vault. Pass kv\_config to have this module<br/>create that role assignment. | <pre>object({<br/>    name                    = string<br/>    certificate_blob_base64 = optional(string)<br/>    certificate_password    = optional(string, "")<br/>    key_vault_secret_id     = optional(string)<br/>  })</pre> | `null` | no |
 | <a name="input_dns"></a> [dns](#input\_dns) | Private endpoint DNS registration configuration | <pre>object({<br/>    register_pe_to_dns = optional(bool, false)<br/>    dns_id             = optional(string)<br/>  })</pre> | `null` | no |
 | <a name="input_http_route_configs"></a> [http\_route\_configs](#input\_http\_route\_configs) | Optional environment-level HTTP route configurations keyed by Azure child resource name. Route config names must be 3-63 chars and match ^[a-z][a-z0-9]*$. | <pre>map(object({<br/>    custom_domains = optional(list(object({<br/>      name           = string<br/>      binding_type   = optional(string)<br/>      certificate_id = optional(string)<br/>    })), [])<br/>    rules = list(object({<br/>      description = optional(string)<br/>      routes = list(object({<br/>        match = object({<br/>          path                  = optional(string)<br/>          prefix                = optional(string)<br/>          path_separated_prefix = optional(string)<br/>          case_sensitive        = optional(bool)<br/>        })<br/>        action = optional(object({<br/>          prefix_rewrite = optional(string)<br/>        }))<br/>      }))<br/>      targets = list(object({<br/>        container_app = string<br/>        label         = optional(string)<br/>        revision      = optional(string)<br/>        weight        = optional(number)<br/>      }))<br/>    }))<br/>  }))</pre> | `{}` | no |
 | <a name="input_infrastructure_resource_group_name"></a> [infrastructure\_resource\_group\_name](#input\_infrastructure\_resource\_group\_name) | n/a | `string` | `null` | no |
 | <a name="input_infrastructure_subnet_id"></a> [infrastructure\_subnet\_id](#input\_infrastructure\_subnet\_id) | n/a | `string` | `null` | no |
+| <a name="input_kv_config"></a> [kv\_config](#input\_kv\_config) | Configuration for Key Vault integration, including Key Vault Resource ID and whether to create Key Vault Secrets User role assignment for the environment identity. | <pre>object({<br/>    kv_id                  = string<br/>    create_role_assignment = optional(bool, true)<br/>  })</pre> | `null` | no |
 | <a name="input_lb_internal_only"></a> [lb\_internal\_only](#input\_lb\_internal\_only) | n/a | `bool` | `true` | no |
 | <a name="input_log_analytics_workspace_id"></a> [log\_analytics\_workspace\_id](#input\_log\_analytics\_workspace\_id) | n/a | `string` | `null` | no |
 | <a name="input_logs_destination"></a> [logs\_destination](#input\_logs\_destination) | Where Container Apps Env sends logs: log-analytics (direct) or azure-monitor (via diagnostic settings) or none. | `string` | `"log-analytics"` | no |
@@ -86,6 +88,11 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.5.0` (2026-08-03)
+
+- :twisted_rightwards_arrows:**[PR #21](https://github.com/green-0-rabbit/azure-module/pull/21)** - feat(acaenv): create Key Vault role assignment for the environment identity
+- feat(acaenv): create Key Vault role assignment for the environment identity<br><br>The Key Vault sourced certificate path requires the environment's<br>system-assigned identity to hold "Key Vault Secrets User" on the vault.<br>That grant was previously left to the caller, so a correct-looking<br>certificate_config would still fail at apply.<br><br>Add kv_config with the same shape the aca module already uses (kv_id<br>plus create_role_assignment, defaulting to true) and create the role<br>assignment from it. The certificate depends on the assignment so the<br>identity can read the secret before the certificate is created, matching<br>how aca orders azurerm_container_app.app behind acr_pull_uai.<br><br>Passing kv_config is the opt-in: omit it, or set create_role_assignment<br>to false, to manage the grant yourself.<br><br>Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
 
 ## `v1.4.0` (2026-08-03)
 
