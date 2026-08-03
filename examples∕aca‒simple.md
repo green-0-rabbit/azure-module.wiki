@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "examples_aca_simple" {
-  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=examples/aca-simple/v1.1.0"
+  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=examples/aca-simple/v1.1.1"
 
   # See inputs below for additional required parameters
 }
@@ -87,6 +87,11 @@ module "examples_aca_simple" {
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.1` (2026-08-03)
+
+- :twisted_rightwards_arrows:**[PR #20](https://github.com/green-0-rabbit/azure-module/pull/20)** - feat(acaenv): support Key Vault sourced environment certificates
+- style(examples): apply terraform fmt to aca-simple<br><br>Whitespace only. These are pre-existing formatting violations on main<br>that `just tf-fmt` rewrites on every commit, so they resurface in the<br>working tree until they are committed.<br><br>Not caught by CI: the changed-files matrix uses dir_names_max_depth 1,<br>so examples/aca-simple collapses to the dir `examples`, which holds no<br>.tf files and validates trivially.<br><br>Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
 
 ## `v1.1.0` (2026-04-15)
 

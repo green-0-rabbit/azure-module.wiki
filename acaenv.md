@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "acaenv" {
-  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=acaenv/v1.3.0"
+  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=acaenv/v1.4.0"
 
   # See inputs below for additional required parameters
 }
@@ -19,14 +19,14 @@ module "acaenv" {
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.1.0 |
 | <a name="requirement_azapi"></a> [azapi](#requirement\_azapi) | ~> 2.7.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 4.50.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 4.68.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
 | <a name="provider_azapi"></a> [azapi](#provider\_azapi) | ~> 2.7.0 |
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 4.50.0 |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >= 4.68.0 |
 
 ## Modules
 
@@ -52,7 +52,7 @@ No modules.
 | <a name="input_name"></a> [name](#input\_name) | Name of the Container App Environment | `string` | n/a | yes |
 | <a name="input_resource_group_name"></a> [resource\_group\_name](#input\_resource\_group\_name) | n/a | `string` | n/a | yes |
 | <a name="input_workload_profile"></a> [workload\_profile](#input\_workload\_profile) | n/a | <pre>object({<br/>    name                  = string<br/>    workload_profile_type = string<br/>    minimum_count         = optional(number)<br/>    maximum_count         = optional(number)<br/>  })</pre> | n/a | yes |
-| <a name="input_certificate_config"></a> [certificate\_config](#input\_certificate\_config) | Configuration for the Container App Environment Certificate | <pre>object({<br/>    name                    = string<br/>    certificate_blob_base64 = string<br/>    certificate_password    = optional(string, "")<br/>  })</pre> | `null` | no |
+| <a name="input_certificate_config"></a> [certificate\_config](#input\_certificate\_config) | Configuration for the Container App Environment Certificate. Supply the certificate either<br/>inline (certificate\_blob\_base64) or from Key Vault (key\_vault\_secret\_id), never both.<br/>The Key Vault path reads the secret through the environment's system-assigned identity,<br/>which must already hold "Key Vault Secrets User" on the vault. Granting that role is the<br/>caller's responsibility; this module does not create the role assignment. | <pre>object({<br/>    name                    = string<br/>    certificate_blob_base64 = optional(string)<br/>    certificate_password    = optional(string, "")<br/>    key_vault_secret_id     = optional(string)<br/>  })</pre> | `null` | no |
 | <a name="input_dns"></a> [dns](#input\_dns) | Private endpoint DNS registration configuration | <pre>object({<br/>    register_pe_to_dns = optional(bool, false)<br/>    dns_id             = optional(string)<br/>  })</pre> | `null` | no |
 | <a name="input_http_route_configs"></a> [http\_route\_configs](#input\_http\_route\_configs) | Optional environment-level HTTP route configurations keyed by Azure child resource name. Route config names must be 3-63 chars and match ^[a-z][a-z0-9]*$. | <pre>map(object({<br/>    custom_domains = optional(list(object({<br/>      name           = string<br/>      binding_type   = optional(string)<br/>      certificate_id = optional(string)<br/>    })), [])<br/>    rules = list(object({<br/>      description = optional(string)<br/>      routes = list(object({<br/>        match = object({<br/>          path                  = optional(string)<br/>          prefix                = optional(string)<br/>          path_separated_prefix = optional(string)<br/>          case_sensitive        = optional(bool)<br/>        })<br/>        action = optional(object({<br/>          prefix_rewrite = optional(string)<br/>        }))<br/>      }))<br/>      targets = list(object({<br/>        container_app = string<br/>        label         = optional(string)<br/>        revision      = optional(string)<br/>        weight        = optional(number)<br/>      }))<br/>    }))<br/>  }))</pre> | `{}` | no |
 | <a name="input_infrastructure_resource_group_name"></a> [infrastructure\_resource\_group\_name](#input\_infrastructure\_resource\_group\_name) | n/a | `string` | `null` | no |
@@ -86,6 +86,11 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.4.0` (2026-08-03)
+
+- :twisted_rightwards_arrows:**[PR #20](https://github.com/green-0-rabbit/azure-module/pull/20)** - feat(acaenv): support Key Vault sourced environment certificates
+- feat(acaenv): support Key Vault sourced environment certificates<br><br>Add an optional key_vault_secret_id to certificate_config so the<br>environment certificate can be read from Key Vault instead of being<br>passed inline as a base64 PFX blob. The two sources are mutually<br>exclusive and a variable validation enforces exactly one of them.<br><br>The certificate_key_vault block omits identity, so Azure resolves the<br>secret through the environment's own system-assigned identity. That<br>identity must already hold "Key Vault Secrets User" on the vault;<br>creating the role assignment stays the caller's responsibility.<br><br>certificate_blob_base64 becomes optional, so existing callers using the<br>inline path are unaffected.<br><br>Raise the azurerm floor to 4.68.0: certificate_key_vault is absent from<br>azurerm_container_app_environment_certificate in 4.50.0.<br><br>Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
 
 ## `v1.3.0` (2026-04-15)
 
