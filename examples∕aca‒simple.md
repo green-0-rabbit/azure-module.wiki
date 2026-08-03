@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "examples_aca_simple" {
-  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=examples/aca-simple/v1.1.1"
+  source = "git::ssh://git@github.com/green-0-rabbit/azure-module.git?ref=examples/aca-simple/v1.1.2"
 
   # See inputs below for additional required parameters
 }
@@ -19,13 +19,13 @@ module "examples_aca_simple" {
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.1.0 |
 | <a name="requirement_azapi"></a> [azapi](#requirement\_azapi) | ~> 2.7.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.50.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.68 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 4.50.0 |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 4.68 |
 
 ## Modules
 
@@ -87,6 +87,11 @@ module "examples_aca_simple" {
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.2` (2026-08-03)
+
+- :twisted_rightwards_arrows:**[PR #22](https://github.com/green-0-rabbit/azure-module/pull/22)** - fix(examples): raise azurerm floor so examples can resolve providers
+- fix(examples): raise azurerm floor so examples can resolve providers<br><br>Both examples pinned "~> 4.50.0", which resolves to >= 4.50.0, < 4.51.0.<br>Both consume ../../acaenv, which now requires >= 4.68.0 for the<br>certificate_key_vault block, leaving the constraints unsatisfiable:<br><br>  Finding hashicorp/azurerm versions matching<br>  ">= 4.50.0, ~> 4.50.0, >= 4.68.0"...<br>  no available releases match the given constraints<br><br>Neither example could init, so neither could plan or apply.<br><br>Use "~> 4.68" rather than "~> 4.68.0" so a future module-level floor<br>bump within 4.x does not break them the same way.<br><br>CI did not catch this: dir_names_max_depth 1 collapses examples/<name><br>to the dir `examples`, which holds no .tf files and validates trivially.<br><br>Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
 
 ## `v1.1.1` (2026-08-03)
 
