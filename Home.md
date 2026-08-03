@@ -11,14 +11,18 @@ providing an overview of their functionality and the latest versions.
 | [acaenv](/green-0-rabbit/azure-module/wiki/acaenv) | v1.5.0 |
 | [acr](/green-0-rabbit/azure-module/wiki/acr) | v1.0.0 |
 | [aifoundry](/green-0-rabbit/azure-module/wiki/aifoundry) | v1.1.1 |
+| [appserviceenv](/green-0-rabbit/azure-module/wiki/appserviceenv) | v1.0.0 |
+| [appserviceplan](/green-0-rabbit/azure-module/wiki/appserviceplan) | v1.0.0 |
 | [bastion](/green-0-rabbit/azure-module/wiki/bastion) | v1.0.0 |
 | [devbox](/green-0-rabbit/azure-module/wiki/devbox) | v1.0.0 |
 | [examples/aca-simple](/green-0-rabbit/azure-module/wiki/examples∕aca‒simple) | v1.1.2 |
 | [examples/todo-api](/green-0-rabbit/azure-module/wiki/examples∕todo‒api) | v1.1.2 |
+| [examples/webapp-simple](/green-0-rabbit/azure-module/wiki/examples∕webapp‒simple) | v1.0.0 |
 | [keyvault](/green-0-rabbit/azure-module/wiki/keyvault) | v1.1.0 |
 | [pgflexserver](/green-0-rabbit/azure-module/wiki/pgflexserver) | v1.0.1 |
 | [storageaccount](/green-0-rabbit/azure-module/wiki/storageaccount) | v1.1.0 |
 | [vnet](/green-0-rabbit/azure-module/wiki/vnet) | v1.0.0 |
+| [webapp](/green-0-rabbit/azure-module/wiki/webapp) | v1.0.0 |
 
 ## How to Use
 

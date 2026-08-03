@@ -71,6 +71,34 @@
   </li>
   <li>
     <details>
+      <summary><a href="/green-0-rabbit/azure-module/wiki/appserviceenv"><b>appserviceenv</b></a></summary>
+      <ul>
+        <li><a href="/green-0-rabbit/azure-module/wiki/appserviceenv#usage">Usage</a></li>
+        <li><a href="/green-0-rabbit/azure-module/wiki/appserviceenv#attributes">Attributes</a></li>
+        <li><a href="/green-0-rabbit/azure-module/wiki/appserviceenv#changelog">Changelog</a>
+          <ul>
+               <li><a href="/green-0-rabbit/azure-module/wiki/appserviceenv#v100-2026-08-03">v1.0.0 (2026-08-03)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/green-0-rabbit/azure-module/wiki/appserviceplan"><b>appserviceplan</b></a></summary>
+      <ul>
+        <li><a href="/green-0-rabbit/azure-module/wiki/appserviceplan#usage">Usage</a></li>
+        <li><a href="/green-0-rabbit/azure-module/wiki/appserviceplan#attributes">Attributes</a></li>
+        <li><a href="/green-0-rabbit/azure-module/wiki/appserviceplan#changelog">Changelog</a>
+          <ul>
+               <li><a href="/green-0-rabbit/azure-module/wiki/appserviceplan#v100-2026-08-03">v1.0.0 (2026-08-03)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
       <summary><a href="/green-0-rabbit/azure-module/wiki/bastion"><b>bastion</b></a></summary>
       <ul>
         <li><a href="/green-0-rabbit/azure-module/wiki/bastion#usage">Usage</a></li>
@@ -133,6 +161,20 @@
   </li>
   <li>
     <details>
+      <summary><a href="/green-0-rabbit/azure-module/wiki/examples∕webapp‒simple"><b>examples/webapp-simple</b></a></summary>
+      <ul>
+        <li><a href="/green-0-rabbit/azure-module/wiki/examples∕webapp‒simple#usage">Usage</a></li>
+        <li><a href="/green-0-rabbit/azure-module/wiki/examples∕webapp‒simple#attributes">Attributes</a></li>
+        <li><a href="/green-0-rabbit/azure-module/wiki/examples∕webapp‒simple#changelog">Changelog</a>
+          <ul>
+               <li><a href="/green-0-rabbit/azure-module/wiki/examples∕webapp‒simple#v100-2026-08-03">v1.0.0 (2026-08-03)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
       <summary><a href="/green-0-rabbit/azure-module/wiki/keyvault"><b>keyvault</b></a></summary>
       <ul>
         <li><a href="/green-0-rabbit/azure-module/wiki/keyvault#usage">Usage</a></li>
@@ -187,6 +229,20 @@
         <li><a href="/green-0-rabbit/azure-module/wiki/vnet#changelog">Changelog</a>
           <ul>
                <li><a href="/green-0-rabbit/azure-module/wiki/vnet#v100-2026-02-12">v1.0.0 (2026-02-12)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/green-0-rabbit/azure-module/wiki/webapp"><b>webapp</b></a></summary>
+      <ul>
+        <li><a href="/green-0-rabbit/azure-module/wiki/webapp#usage">Usage</a></li>
+        <li><a href="/green-0-rabbit/azure-module/wiki/webapp#attributes">Attributes</a></li>
+        <li><a href="/green-0-rabbit/azure-module/wiki/webapp#changelog">Changelog</a>
+          <ul>
+               <li><a href="/green-0-rabbit/azure-module/wiki/webapp#v100-2026-08-03">v1.0.0 (2026-08-03)</a></li>
           </ul>
         </li>
       </ul>
